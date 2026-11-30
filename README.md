@@ -2,7 +2,7 @@
 
 A beautifully crafted clipboard manager for Windows. Capture, organize, and recall everything you copy — instantly.
 
-![Clipbook](public/icon-256.png)
+![Clipbook](apps/desktop/public/icon-256.png)
 
 ---
 
@@ -51,28 +51,28 @@ A beautifully crafted clipboard manager for Windows. Capture, organize, and reca
 
 ### Pre-built installer
 
-Download the latest release from the [Releases page](../../releases) and run `Clipbook Setup x.x.x.exe`. The installer creates a Start Menu shortcut and adds optional auto-start.
+Download the latest release from the [Releases page](https://github.com/sohmkaviskar/clipbook/releases) and run `Clipbook_1.0.2_x64-setup.exe`. The installer creates a Start Menu shortcut and adds optional auto-start.
 
 ### Build from source
 
-Requires Node.js 18+ and npm.
+Requires Node.js 18+, npm, and Rust/Cargo (for Tauri).
 
 ```bash
 # Clone
-git clone https://github.com/your-username/clipbook.git
+git clone https://github.com/sohmkaviskar/clipbook.git
 cd clipbook
 
 # Install dependencies
 npm install
 
-# Run in development (hot-reload)
-npm run electron:dev
+# Run Tauri in development (hot-reload)
+npm run tauri:dev
 
-# Build production .exe (auto-generates icons + bundles installer)
-npm run electron:build
+# Build production Tauri NSIS installer (.exe)
+npm run tauri:build
 ```
 
-The installer is generated at `dist/Clipbook Setup x.x.x.exe`.
+The Tauri installer is generated at `apps/desktop/src-tauri/target/release/bundle/nsis/Clipbook_1.0.2_x64-setup.exe`.
 
 ---
 
