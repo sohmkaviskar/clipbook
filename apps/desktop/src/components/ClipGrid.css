@@ -1,0 +1,25 @@
+.clip-grid {
+  columns: 3;
+  column-gap: 16px;
+  padding: 20px 35px 32px 35px;
+}
+
+.clip-grid__cell {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1200px) {
+  .clip-grid {
+    columns: 2;
+    column-gap: 14px;
+    padding: 16px 24px 28px 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .clip-grid {
+    columns: 1;
+    padding: 12px 16px 20px 16px;
+  }
+}

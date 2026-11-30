@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Mewomemain';
+  src: url('./assets/fonts/Mewomemain-Regular.ttf') format('truetype'),
+       url('./assets/fonts/Mewomemain-Regular.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Pixel Sans';
+  src: url('./assets/fonts/PixelifySans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}

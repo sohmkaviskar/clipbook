@@ -1,0 +1,118 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 35px 0 35px;
+}
+
+.filter-bar__chips {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-bar__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.filter-chip:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.filter-chip--active {
+  background: linear-gradient(160deg, #1e1e1e, #161616);
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #f3e9dc;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.filter-chip--active:hover {
+  background: linear-gradient(160deg, #252525, #1a1a1a);
+  color: #fff;
+}
+
+.filter-bar__sort {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.4);
+  color: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.filter-bar__sort:hover,
+.filter-bar__sort:focus {
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .filter-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: transparent;
+  color: rgba(243, 233, 220, 0.6);
+}
+
+[data-theme="dark"] .filter-chip:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(243, 233, 220, 0.9);
+}
+
+[data-theme="dark"] .filter-chip--active {
+  background: linear-gradient(160deg, #f3e9dc, #e8dcc8);
+  border-color: rgba(243, 233, 220, 0.3);
+  color: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .filter-chip--active:hover {
+  background: linear-gradient(160deg, #fff, #f3e9dc);
+  color: #111;
+}
+
+[data-theme="dark"] .filter-bar__sort {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(243, 233, 220, 0.75);
+}
+
+[data-theme="dark"] .filter-bar__sort option {
+  background: #1a1a1a;
+  color: #f3e9dc;
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    padding: 8px 16px 0 16px;
+    gap: 8px;
+  }
+}

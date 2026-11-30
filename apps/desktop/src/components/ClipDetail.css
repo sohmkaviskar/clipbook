@@ -1,0 +1,325 @@
+/* Overlay */
+.clip-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 950;
+  padding: 48px;
+  animation: detailOverlayIn 0.25s ease;
+}
+
+@keyframes detailOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Outer frame — same dark border as the app */
+.clip-detail {
+  background: linear-gradient(145deg, #1a1212, #141010);
+  border-radius: 28px;
+  padding: 10px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 16px 48px rgba(0, 0, 0, 0.4),
+    0 32px 96px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: detailCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes detailCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Inner panel — same cream as the app */
+.clip-detail__inner {
+  background: linear-gradient(180deg, #f5ede2 0%, #efe4d6 100%);
+  border-radius: 20px;
+  padding: 28px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.03);
+}
+
+/* Scrollbar matching the app */
+.clip-detail__inner::-webkit-scrollbar {
+  width: 7px;
+}
+.clip-detail__inner::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 4px;
+  margin: 6px 0;
+}
+.clip-detail__inner::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.clip-detail__inner::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+  background-clip: content-box;
+}
+
+/* Header */
+.clip-detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  animation: detailHeaderIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes detailHeaderIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.clip-detail__title {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: #1a1a1a;
+  letter-spacing: -1.4px;
+  line-height: 1.1;
+  flex: 1;
+  margin-right: 14px;
+}
+
+.clip-detail__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.clip-detail__action-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px solid #404040;
+  color: #404040;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.clip-detail__action-btn:hover {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.clip-detail__export-wrap {
+  position: relative;
+}
+
+.clip-detail__export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 100px;
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #222, #181818);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  animation: detailOverlayIn 0.15s ease;
+}
+
+.clip-detail__export-menu button {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #f3e9dc;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.clip-detail__export-menu button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Copy button — stroke border style */
+.clip-detail__copy-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px solid #404040;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.clip-detail__copy-btn:hover {
+  border-color: #1a1a1a;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.clip-detail__copy-btn:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.clip-detail__copy-btn--copied {
+  background: rgba(80, 200, 80, 0.08);
+  border-color: #3a9a3a;
+  color: #3a9a3a;
+  animation: copyBtnPulse 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes copyBtnPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.clip-detail__copy-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Body */
+.clip-detail__body {
+  animation: detailBodyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes detailBodyIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.clip-detail__image {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  object-fit: cover;
+  max-height: 240px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Content block — dark card same as clip cards */
+.clip-detail__content {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #d0c8c0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  background: linear-gradient(160deg, #222, #181818);
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Footer */
+.clip-detail__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  animation: detailFooterIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+@keyframes detailFooterIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.clip-detail__tag {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.06);
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+.clip-detail__tag--category {
+  color: #8b5e3c;
+  background: rgba(139, 94, 60, 0.08);
+}
+
+.clip-detail__time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.3);
+  margin-left: auto;
+}
+
+/* Copied flash */
+.clip-detail__copied-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: rgba(80, 200, 80, 0.04);
+  pointer-events: none;
+  animation: flashIn 0.5s ease forwards;
+}
+
+@keyframes flashIn {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .clip-detail-overlay {
+    padding: 20px;
+  }
+  .clip-detail {
+    border-radius: 22px;
+    padding: 8px;
+  }
+  .clip-detail__inner {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .clip-detail__title {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,31 @@
+.toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%) translateY(70px) scale(0.85);
+  background: linear-gradient(160deg, #222, #1a1a1a);
+  color: #f3e9dc;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 16px 48px rgba(0, 0, 0, 0.4),
+    0 32px 96px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.toast--visible {
+  transform: translateX(-50%) translateY(0) scale(1);
+  opacity: 1;
+}

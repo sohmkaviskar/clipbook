@@ -1,0 +1,140 @@
+.app-frame {
+  background: linear-gradient(145deg, #1a1212, #141010);
+  background-clip: padding-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 10px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-app-region: no-drag;
+}
+
+.app-panel {
+  background: linear-gradient(180deg, #f5ede2 0%, #efe4d6 100%);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.03);
+  -webkit-app-region: no-drag;
+}
+
+.app-panel__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-app-region: no-drag;
+}
+
+.app-panel__scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-panel__scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+  margin: 10px 0;
+}
+
+.app-panel__scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.app-panel__scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+  background-clip: content-box;
+}
+
+@media (max-width: 900px) {
+  .app-frame {
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .app-panel {
+    border-radius: 14px;
+  }
+}
+
+.no-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+/* Drag only a thin top strip — never the whole window (fixes click-stick) */
+.app-drag-handle {
+  -webkit-app-region: drag;
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 160px;
+  height: 36px;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+.app-panel,
+.header,
+.header__right,
+.header__left,
+.header__theme-toggle,
+.header__user-btn,
+.header__count,
+.add-clip-btn,
+button,
+input,
+textarea,
+select,
+a,
+.clip-card,
+.clip-grid,
+.search-bar,
+.filter-bar,
+.app-panel__scroll,
+.settings-overlay,
+.clip-detail-overlay,
+.add-clip-modal,
+.toast {
+  -webkit-app-region: no-drag;
+}
+
+[data-fullscreen="true"] body {
+  background: #1a1212;
+}
+
+[data-fullscreen="true"] .app-frame {
+  border-radius: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+[data-fullscreen="true"] .app-panel {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-fullscreen="true"] .app-drag-handle {
+  display: none;
+}

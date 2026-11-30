@@ -1,0 +1,301 @@
+.add-clip-btn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #222, #1a1a1a);
+  color: #f3e9dc;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.add-clip-btn:hover {
+  background: linear-gradient(160deg, #2a2a2a, #222);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.add-clip-btn:active {
+  background: linear-gradient(160deg, #1a1a1a, #111);
+}
+
+/* Modal */
+.add-clip-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  padding: 24px;
+  animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.add-clip-panel {
+  background: linear-gradient(160deg, #222, #181818);
+  border-radius: 24px;
+  padding: 28px;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: modalSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 32px 96px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(28px) scale(0.94); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.add-clip-modal-title {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f3e9dc;
+  letter-spacing: -0.4px;
+}
+
+.add-clip-title {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f3e9dc;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-clip-title:focus {
+  border-color: rgba(243, 233, 220, 0.2);
+  box-shadow: 0 0 0 3px rgba(243, 233, 220, 0.05);
+}
+
+.add-clip-title::placeholder {
+  color: rgba(255, 255, 255, 0.18);
+  font-weight: 400;
+}
+
+.add-clip-textarea {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #f3e9dc;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 16px;
+  resize: vertical;
+  min-height: 120px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-clip-textarea:focus {
+  border-color: rgba(243, 233, 220, 0.2);
+  box-shadow: 0 0 0 3px rgba(243, 233, 220, 0.05);
+}
+
+.add-clip-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.add-clip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-clip-category {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 12px;
+  color: #ddd;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.add-clip-category:focus {
+  border-color: rgba(243, 233, 220, 0.25);
+}
+
+.add-clip-category option {
+  background: #1a1a1a;
+  color: #f3e9dc;
+}
+
+.add-clip-image-btn {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #999;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.add-clip-image-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3e9dc;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.add-clip-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.add-clip-preview-img {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.add-clip-preview-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 7px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-clip-preview-remove:hover {
+  background: rgba(255, 60, 60, 0.8);
+}
+
+.add-clip-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.add-clip-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.add-clip-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.add-clip-cancel {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-clip-cancel:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #eee;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.add-clip-cancel:active {
+  transform: scale(0.95);
+}
+
+.add-clip-save {
+  font-family: 'Pixel Sans', 'Pixelify Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 11px;
+  border: none;
+  background: #f3e9dc;
+  color: #1a1a1a;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(243, 233, 220, 0.12);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.add-clip-save:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(243, 233, 220, 0.15);
+}
+
+.add-clip-save:active:not(:disabled) {
+  box-shadow: 0 1px 4px rgba(243, 233, 220, 0.08);
+}
+
+.add-clip-save:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .add-clip-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-clip-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .add-clip-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .add-clip-hint { text-align: center; }
+  .add-clip-buttons { justify-content: stretch; }
+  .add-clip-cancel, .add-clip-save { flex: 1; }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "clipbook",
+  "private": true,
+  "version": "1.0.2",
+  "description": "Clipbook monorepo — clipboard manager for Windows",
+  "author": "Clipbook",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @clipbook/desktop",
+    "build": "npm run build -w @clipbook/desktop",
+    "lint": "npm run lint -w @clipbook/desktop",
+    "typecheck": "npm run typecheck -w @clipbook/shared && npm run typecheck -w @clipbook/desktop",
+    "icons": "npm run icons -w @clipbook/desktop",
+    "electron:dev": "npm run electron:dev -w @clipbook/desktop",
+    "electron:build": "npm run electron:build -w @clipbook/desktop",
+    "electron:pack": "npm run electron:pack -w @clipbook/desktop",
+    "tauri:dev": "npm run tauri:dev -w @clipbook/desktop",
+    "tauri:build": "npm run tauri:build -w @clipbook/desktop"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true,
+    "sharp@0.34.5": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
